@@ -4,8 +4,17 @@ import { Clock, Download, Github } from 'lucide-react'
 import { Reveal } from '@/components/animation/Reveal'
 import { DataPackets } from '@/components/devices/DataPackets'
 import { Button } from '@/components/ui/button'
+import { getLatestRelease } from '@/lib/release'
 
-export function FinalCTA() {
+export async function FinalCTA() {
+  const release = await getLatestRelease()
+  const buttonLabel = release.versionLabel
+    ? `Download APK · ${release.versionLabel}`
+    : 'Download APK'
+  const ariaLabel = release.versionLabel
+    ? `Download the watch witch APK ${release.versionLabel}`
+    : 'Download the watch witch APK'
+
   return (
     <section
       id="download"
@@ -40,23 +49,20 @@ export function FinalCTA() {
         <Reveal>
           <p className="mx-auto mb-7 max-w-[56ch] text-[17px] text-ink-muted [text-wrap:pretty]">
             Install the APK on any Android 10+ phone. No Play Store account. No telemetry.
-            ~12&nbsp;MB.
+            {release.sizeLabel ? <> {release.sizeLabel}.</> : null}
           </p>
         </Reveal>
         <Reveal>
           <div className="mb-4 flex flex-wrap justify-center gap-3.5">
             <Button asChild variant="primary">
-              <Link
-                href="https://github.com/n0c0b0z/watch-witch/releases/latest"
-                aria-label="Download the watch witch APK"
-              >
+              <Link href={release.downloadUrl} aria-label={ariaLabel}>
                 <Download className="h-[18px] w-[18px]" strokeWidth={2.4} />
-                Download APK · v0.1.0
+                {buttonLabel}
               </Link>
             </Button>
             <Button asChild variant="ghost">
               <Link
-                href="https://github.com/n0c0b0z/watch-witch"
+                href="https://github.com/fuck-eer/watch-witch-releases"
                 aria-label="View source on GitHub"
               >
                 <Github className="h-[18px] w-[18px]" />

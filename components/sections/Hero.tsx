@@ -6,6 +6,7 @@ import { Wordmark } from '@/components/animation/Wordmark'
 import { DataPackets } from '@/components/devices/DataPackets'
 import { HeroPhone, HeroTV } from '@/components/devices/HeroDevices'
 import { Button } from '@/components/ui/button'
+import { getLatestRelease } from '@/lib/release'
 
 /**
  * Hero — full-bleed scene with the phone anchored 25% off-screen left, TV
@@ -20,7 +21,9 @@ import { Button } from '@/components/ui/button'
  *
  * Section snapping is handled by `ScrollSnapController` (JS-driven).
  */
-export function Hero() {
+export async function Hero() {
+  const release = await getLatestRelease()
+
   return (
     <section
       id="top"
@@ -97,8 +100,12 @@ export function Hero() {
           </div>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-[18px] font-mono text-[12.5px] tracking-wide text-ink-deep">
             <span>Android 10+</span>
-            <span aria-hidden="true" className="block h-1 w-1 rounded-full bg-ink-deep" />
-            <span>~12&nbsp;MB</span>
+            {release.sizeLabel ? (
+              <>
+                <span aria-hidden="true" className="block h-1 w-1 rounded-full bg-ink-deep" />
+                <span>{release.sizeLabel}</span>
+              </>
+            ) : null}
             <span aria-hidden="true" className="block h-1 w-1 rounded-full bg-ink-deep" />
             <span>LAN-only · no accounts</span>
           </div>

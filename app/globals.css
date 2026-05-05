@@ -81,11 +81,14 @@
     z-index: 1;
   }
 
-  a {
+  /* Default link styling for body content. Wrapped in :where() so the
+     selectors carry zero specificity — UI components (buttons rendering as
+     <a> via Slot) override these without needing !important. */
+  :where(a) {
     color: var(--primary);
     text-decoration: none;
   }
-  a:hover {
+  :where(a):hover {
     color: var(--primary-soft);
   }
 

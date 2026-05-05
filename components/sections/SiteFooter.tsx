@@ -9,7 +9,7 @@ export function SiteFooter() {
         <Wordmark className="text-[17px]" />
         <nav aria-label="footer" className="flex flex-wrap gap-[22px]">
           <Link
-            href="https://github.com/n0c0b0z/watch-witch"
+            href="https://github.com/fuck-eer/watch-witch-releases"
             className="text-ink-muted transition-colors hover:text-primary-soft"
           >
             GitHub
@@ -24,7 +24,7 @@ export function SiteFooter() {
             FAQ
           </Link>
           <Link
-            href="https://github.com/n0c0b0z/watch-witch/issues"
+            href="https://github.com/fuck-eer/watch-witch-releases/issues"
             className="text-ink-muted transition-colors hover:text-primary-soft"
           >
             Contact
