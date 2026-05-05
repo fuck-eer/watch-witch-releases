@@ -1,0 +1,437 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Theme tokens — kept in sync with tailwind.config.ts and the
+   RN-side packages/shared/src/theme/tokens.ts. CSS vars expose
+   raw hex/rgba so device mockups and decorative surfaces can
+   compose them inside `style={}` without leaving Tailwind.
+   ============================================================ */
+:root {
+  --bg-base: #0a0706;
+  --bg-surface: #14100e;
+  --bg-elevated: #1f1714;
+  --bg-tv: #0e0b0a;
+
+  --primary: #ff6a1a;
+  --primary-soft: #ff8a3d;
+  --primary-glow: #ffb682;
+
+  --accent-moss: #5fa564;
+
+  --ink: #f5ede4;
+  --ink-muted: #a8978a;
+  --ink-deep: #6b5d52;
+
+  --hairline: rgba(245, 237, 228, 0.08);
+  --hairline-strong: rgba(245, 237, 228, 0.14);
+  --ember-glow: rgba(255, 106, 26, 0.35);
+  --ember-glow-soft: rgba(255, 106, 26, 0.18);
+
+  --header-h: 68px;
+
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    /* Section snap is driven entirely by `ScrollSnapController` (JS).
+       Native CSS `scroll-snap-type` is intentionally OFF — it competes
+       with the wheel handler and causes mid-scroll "pull" jitters. We
+       keep `scroll-padding-top` so anchor-link jumps still land below
+       the fixed header. */
+    scroll-padding-top: var(--header-h);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--bg-base);
+    color: var(--ink);
+    @apply font-sans antialiased;
+    font-size: 16px;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+
+  /* Fixed-page warm vignette — pinned behind content. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 90% 70% at 18% 8%, rgba(255, 106, 26, 0.07), transparent 60%),
+      radial-gradient(ellipse 70% 90% at 90% 100%, rgba(255, 138, 61, 0.04), transparent 60%);
+  }
+
+  main,
+  header,
+  footer {
+    position: relative;
+    z-index: 1;
+  }
+
+  a {
+    color: var(--primary);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--primary-soft);
+  }
+
+  :where(a, button, summary):focus-visible {
+    outline: 2px solid var(--primary-soft);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* Section sizing — mirrors design2: every section fills the viewport
+     (min-height: 100vh / 100svh) and centers its content vertically.
+     Padding matches design2's 88px (64px on small). No inter-section
+     hairline — the JS-driven snap controller already separates sections
+     visually, and the rule rendered inconsistently on page reload. */
+  main > section {
+    padding: 88px 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    scroll-margin-top: var(--header-h);
+  }
+  @media (max-width: 720px) {
+    main > section {
+      padding: 64px 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .wordmark {
+    font-family: var(--font-fraunces), 'Times New Roman', serif;
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    display: inline;
+    white-space: nowrap;
+  }
+
+  /* Display headline — Fraunces italic, balanced. We pin
+     `font-style: italic` explicitly: Fraunces is loaded as an
+     italic-only family by `next/font/google` (style: 'italic'),
+     so without this declaration the fallback ('Times New Roman')
+     would render upright during font swap, then jump to italic
+     once Fraunces arrives. */
+  .h-display {
+    font-family: var(--font-fraunces), 'Times New Roman', serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    color: var(--ink);
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  /* Section labels (uppercase mono-ish caps). */
+  .label-section {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .label-tiny {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--primary-soft);
+  }
+
+  /* Hero scene anchors — fixed transform stops at intermediate widths so the
+     entry keyframes don't override responsive scaling. The entry animations
+     (animate-phone-enter / animate-tv-enter) only apply at >= xl breakpoint
+     via Tailwind's `xl:motion-safe:` modifier in the Hero markup. */
+  .hero-phone-anchor {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    z-index: 2;
+    transform: translate(-25%, -50%);
+  }
+  .hero-tv-anchor {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    z-index: 2;
+    transform: translate(70%, -50%);
+  }
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .hero-phone-anchor {
+      transform: translate(-25%, -50%) scale(0.88);
+      transform-origin: left center;
+    }
+    .hero-tv-anchor {
+      transform: translate(75%, -50%) scale(0.86);
+      transform-origin: right center;
+    }
+  }
+  @media (max-width: 1023px) {
+    .hero-phone-anchor,
+    .hero-tv-anchor {
+      display: none;
+    }
+  }
+}
+
+/* Hide scroll hint once the user has begun scrolling (header sets
+   data-scrolled). The header and main are siblings under <body>, so
+   the general-sibling combinator works. */
+#site-header[data-scrolled='true'] ~ main .hero-scroll-hint {
+  opacity: 0;
+}
+
+/* ============================================================
+   Hero data packets — pure CSS keyframe animation, ported
+   verbatim from design2/landing.html. Five flight paths driven
+   by a `--y/--delay/--dur` CSS-vars contract on each packet.
+   Kept outside Tailwind so the keyframes can address the
+   `left` property (not animatable via @theme transform-only
+   utilities). z-1 so the TV/phone (z-2) occludes packets on
+   arrival, reading as data being absorbed.
+   ============================================================ */
+.scene-packets {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 360px;
+  z-index: 1;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+@media (max-width: 1023px) {
+  .scene-packets {
+    display: none;
+  }
+}
+
+.packet-line {
+  position: absolute;
+  left: 14vw;
+  right: 14vw;
+  top: 50%;
+  height: 1px;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 138, 61, 0.08) 12%,
+    rgba(255, 138, 61, 0.14) 50%,
+    rgba(255, 138, 61, 0.08) 88%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+  animation: packet-line-pulse 4s ease-in-out infinite;
+  opacity: 0.55;
+}
+
+.packet {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  box-shadow:
+    0 0 8px rgba(255, 138, 61, 0.85),
+    0 0 18px rgba(255, 106, 26, 0.45);
+  top: var(--y, 50%);
+  left: 0;
+  animation-duration: var(--dur, 4.6s);
+  animation-delay: var(--delay, 0s);
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+  animation-name: packet-path-straight;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.packet.small {
+  width: 4px;
+  height: 4px;
+  background: var(--primary-glow);
+  box-shadow: 0 0 6px rgba(255, 182, 130, 0.75);
+}
+.packet.tiny {
+  width: 3px;
+  height: 3px;
+  background: rgba(255, 200, 140, 0.95);
+  box-shadow: 0 0 5px rgba(255, 182, 130, 0.65);
+}
+.packet.path-arc-up {
+  animation-name: packet-path-arc-up;
+}
+.packet.path-arc-down {
+  animation-name: packet-path-arc-down;
+}
+.packet.path-wave {
+  animation-name: packet-path-wave;
+}
+.packet.path-dip {
+  animation-name: packet-path-dip;
+}
+
+@keyframes packet-path-straight {
+  0% {
+    left: -3vw;
+    transform: translateY(0) scale(0.35);
+    opacity: 0;
+  }
+  8% {
+    transform: translateY(0) scale(0.85);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(0) scale(1.05);
+    opacity: 1;
+  }
+  92% {
+    transform: translateY(0) scale(0.85);
+    opacity: 0.8;
+  }
+  100% {
+    left: 103vw;
+    transform: translateY(0) scale(0.3);
+    opacity: 0;
+  }
+}
+@keyframes packet-path-arc-up {
+  0% {
+    left: -3vw;
+    transform: translateY(0) scale(0.35);
+    opacity: 0;
+  }
+  10% {
+    transform: translateY(-14px) scale(0.85);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-46px) scale(1.05);
+    opacity: 1;
+  }
+  90% {
+    transform: translateY(-14px) scale(0.9);
+    opacity: 0.85;
+  }
+  100% {
+    left: 103vw;
+    transform: translateY(0) scale(0.3);
+    opacity: 0;
+  }
+}
+@keyframes packet-path-arc-down {
+  0% {
+    left: -3vw;
+    transform: translateY(0) scale(0.35);
+    opacity: 0;
+  }
+  10% {
+    transform: translateY(12px) scale(0.85);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(40px) scale(1.05);
+    opacity: 1;
+  }
+  90% {
+    transform: translateY(12px) scale(0.9);
+    opacity: 0.85;
+  }
+  100% {
+    left: 103vw;
+    transform: translateY(0) scale(0.3);
+    opacity: 0;
+  }
+}
+@keyframes packet-path-wave {
+  0% {
+    left: -3vw;
+    transform: translateY(0) scale(0.35);
+    opacity: 0;
+  }
+  10% {
+    transform: translateY(-8px) scale(0.85);
+    opacity: 1;
+  }
+  28% {
+    transform: translateY(-26px) scale(0.95);
+  }
+  50% {
+    transform: translateY(14px) scale(1.05);
+    opacity: 1;
+  }
+  72% {
+    transform: translateY(-22px) scale(0.95);
+  }
+  90% {
+    transform: translateY(6px) scale(0.85);
+    opacity: 0.85;
+  }
+  100% {
+    left: 103vw;
+    transform: translateY(0) scale(0.3);
+    opacity: 0;
+  }
+}
+@keyframes packet-path-dip {
+  0% {
+    left: -3vw;
+    transform: translateY(0) scale(0.35);
+    opacity: 0;
+  }
+  10% {
+    transform: translateY(0) scale(0.85);
+    opacity: 1;
+  }
+  35% {
+    transform: translateY(28px) scale(1);
+  }
+  55% {
+    transform: translateY(-30px) scale(1.05);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(8px) scale(0.9);
+    opacity: 0.85;
+  }
+  100% {
+    left: 103vw;
+    transform: translateY(0) scale(0.3);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .packet,
+  .packet-line {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
