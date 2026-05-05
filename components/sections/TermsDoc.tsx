@@ -156,8 +156,8 @@ const SECTIONS: PolicySection[] = [
     body: (
       <p>
         Issues, bug reports, license questions, or anything else — open an issue at{' '}
-        <Link href="https://github.com/n0c0b0z/watch-witch/issues">
-          github.com/n0c0b0z/watch-witch/issues
+        <Link href="https://github.com/fuck-eer/watch-witch-releases/issues">
+          github.com/fuck-eer/watch-witch-releases/issues
         </Link>{' '}
         or write to <a href="mailto:hello@watch-witch.app">hello@watch-witch.app</a>.
       </p>

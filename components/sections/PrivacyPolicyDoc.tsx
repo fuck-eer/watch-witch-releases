@@ -137,7 +137,7 @@ const SECTIONS: PolicySection[] = [
       <>
         <p>
           <Wordmark /> is open source. The full source is on{' '}
-          <Link href="https://github.com/n0c0b0z/watch-witch">GitHub</Link>, so you can audit
+          <Link href="https://github.com/fuck-eer/watch-witch-releases">GitHub</Link>, so you can audit
           exactly which network calls the app makes and which permissions it touches.
         </p>
         <p>
@@ -167,8 +167,8 @@ const SECTIONS: PolicySection[] = [
       <p>
         If something here is unclear, or if you spot a discrepancy between what this document
         says and what the app actually does, file an issue at{' '}
-        <Link href="https://github.com/n0c0b0z/watch-witch/issues">
-          github.com/n0c0b0z/watch-witch/issues
+        <Link href="https://github.com/fuck-eer/watch-witch-releases/issues">
+          github.com/fuck-eer/watch-witch-releases/issues
         </Link>{' '}
         or write to <a href="mailto:hello@watch-witch.app">hello@watch-witch.app</a>. The app
         not matching its policy is, to us, a bug.
